@@ -412,7 +412,7 @@ let db=null, roomRef=null, photoRef=null, online=false, authReady=false, authFai
 const ROOM=(new URLSearchParams(location.search).get('stanza')||'').trim();
 const ROOM_OK=/^[A-Za-z0-9_-]{12,64}$/.test(ROOM);
 const NEED_ROOM = !CONFIG.demo && !ROOM_OK; // gioco vero senza codice stanza valido: si apre la schermata per crearla
-try{ if(!NEED_ROOM && !String(CONFIG.firebase.apiKey).startsWith('INCOLLA')){ firebase.initializeApp(CONFIG.firebase); db=firebase.database(); roomRef=db.ref('rooms/'+ROOM); photoRef=db.ref('rooms/'+ROOM+'-f'); online=true; } }catch(e){ console.warn(e); }
+try{ if(!CONFIG.demo && !NEED_ROOM && !String(CONFIG.firebase.apiKey).startsWith('INCOLLA')){ firebase.initializeApp(CONFIG.firebase); db=firebase.database(); roomRef=db.ref('rooms/'+ROOM); photoRef=db.ref('rooms/'+ROOM+'-f'); online=true; } }catch(e){ console.warn(e); }
 const DEMO = CONFIG.demo || !online;
 if(DEMO) document.getElementById('demoBadge').style.display='block';
 if(!CONFIG.demo && !online && !NEED_ROOM){ const bd=document.getElementById('demoBadge'); bd.textContent='ERRORE: database non collegato (giochi in prova locale)'; bd.style.cssText='display:block;background:#ff6b6b;color:#2a0808;border-color:#ff6b6b'; }
